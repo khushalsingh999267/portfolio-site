@@ -1,0 +1,9 @@
+---
+import { site } from '../content/site';
+---
+<footer class="mx-auto mt-24 max-w-[1200px] border-t border-hairline px-4 py-10 md:px-6">
+  <div class="mono flex flex-col gap-3 text-xs text-ink-muted md:flex-row md:items-center md:justify-between">
+    <p>© 2026 {site.name} · {site.location}</p>
+    <p>Built with Astro, deployed from <a class="link" href={`${site.github}/portfolio-site`}>GitHub</a>. Written with AI assistance and reviewed by me.</p>
+  </div>
+</footer>

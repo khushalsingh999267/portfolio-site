@@ -1,0 +1,48 @@
+---
+import { flagships, secondary } from '../content/projects';
+import PipelineStrip from './PipelineStrip.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section id="work" aria-labelledby="work-title" class="mt-24 scroll-mt-24 md:mt-32">
+  <div class="mb-12 flex items-baseline justify-between border-b border-hairline pb-4">
+    <h2 id="work-title" class="section-title">Selected work</h2>
+    <span class="mono text-xs text-ink-muted">04 flagships</span>
+  </div>
+  {flagships.map((p, i) => (
+    <article id={p.slug} data-reveal class:list={['mb-20 grid scroll-mt-28 gap-8 md:items-center md:gap-12', i % 2 ? 'md:grid-cols-[2fr_3fr]' : 'md:grid-cols-[3fr_2fr]']}>
+      <div class:list={[i % 2 && 'md:order-2']}>
+        <PipelineStrip stages={p.stages} label={p.short} footer={p.stripNote} />
+      </div>
+      <div>
+        <p class="mono text-xs text-ink-muted">{p.index} · {p.track}</p>
+        <h3 class="display mt-2 text-[2rem]">{p.title}</h3>
+        <p class="prose-body mt-4">{p.problem}</p>
+        <p class="mt-4 border-l-2 border-accent pl-4 text-sm leading-relaxed text-ink-muted"><span class="font-semibold text-ink">Trade-off.</span> {p.tradeoff}</p>
+        <div class="mt-6">
+          <p class="mono text-3xl text-accent">{p.metric.value}</p>
+          <p class="text-sm">{p.metric.label}</p>
+          <p class="mono mt-1 text-[11px] text-ink-muted">{p.metric.source}</p>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tools">
+          {p.tags.map((t) => <li class="mono rounded-badge border border-hairline px-2 py-0.5 text-[11px]">{t}</li>)}
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a href={`${base}/work/${p.slug}/`} class="font-semibold text-accent">Read the case study →</a>
+          {p.repo && !p.repoPrivate && <a href={p.repo} class="link">Source on GitHub</a>}
+          {p.paper && <a href={p.paper} class="link">Published paper</a>}
+        </div>
+      </div>
+    </article>
+  ))}
+  <div data-reveal class="rounded-card border border-hairline bg-surface p-6 md:p-8">
+    <h3 class="mono mb-5 text-xs text-ink-muted">Also on GitHub</h3>
+    <ul class="grid gap-x-10 gap-y-5 md:grid-cols-2">
+      {secondary.map((s) => (
+        <li>
+          <a href={s.repo} class="link font-semibold">{s.title}</a>
+          <p class="mt-1 text-sm text-ink-muted">{s.note}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

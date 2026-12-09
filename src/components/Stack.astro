@@ -1,0 +1,27 @@
+---
+import { stack } from '../content/projects';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section id="stack" aria-labelledby="stack-title" class="mt-24 scroll-mt-24 md:mt-32">
+  <div class="mb-10 flex items-baseline justify-between border-b border-hairline pb-4">
+    <h2 id="stack-title" class="section-title">Stack, by layer</h2>
+    <span class="mono text-xs text-ink-muted">linked to where I used it</span>
+  </div>
+  <div class="grid gap-4 md:grid-cols-3">
+    {stack.map((s) => (
+      <div data-reveal class:list={['rounded-card border border-hairline bg-surface p-6', s.span === 2 && 'md:col-span-2']}>
+        <h3 class="mono mb-4 text-xs text-ink-muted">{s.layer}</h3>
+        <ul class="flex flex-wrap gap-2">
+          {s.tools.map((t) => (
+            <li>
+              {t.slug
+                ? <a href={`${base}/work/${t.slug}/`} class="inline-flex rounded-button border border-hairline bg-canvas px-3 py-1.5 text-sm transition-colors hover:border-accent">{t.name}</a>
+                : <span class="inline-flex rounded-button border border-dashed border-hairline px-3 py-1.5 text-sm text-ink-muted">{t.name}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="mono mt-4 text-[11px] text-ink-muted">Solid: used in a project on this site. Dashed: used at work or in coursework.</p>
+</section>

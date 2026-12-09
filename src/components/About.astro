@@ -1,0 +1,62 @@
+---
+import { site, experience, education, now } from '../content/site';
+import CopyEmail from './CopyEmail.tsx';
+---
+<section id="about" aria-labelledby="about-title" class="mt-24 scroll-mt-24 md:mt-32">
+  <div class="mb-10 flex items-baseline justify-between border-b border-hairline pb-4">
+    <h2 id="about-title" class="section-title">About</h2>
+  </div>
+  <div class="grid gap-12 md:grid-cols-[3fr_2fr]">
+    <div data-reveal>
+      <p class="prose-body text-lg">
+        I trained as a biologist, from botany in Delhi to microbial biotechnology in Chandigarh, then moved into data work: ETL pipelines in PySpark and Airflow, and analytics for a trading firm. The MSc in Precision Medicine at Leeds brought the two together.
+      </p>
+      <p class="prose-body mt-4 text-ink-muted">
+        What I care about is the part between the science and the chart: pipelines that someone else can re-run, data that is checked before it is trusted, and write-ups that say what was not verified.
+      </p>
+      <div class="mt-8 rounded-card border border-hairline bg-surface p-5">
+        <p class="mono mb-2 text-xs text-ink-muted">Publication</p>
+        <p class="text-sm leading-relaxed">{site.paper.citation} <a class="link" href={site.paper.url}>doi:10.3390/microorganisms14030527</a></p>
+      </div>
+      <div class="mt-8">
+        <p class="mono mb-3 text-xs text-ink-muted">Now</p>
+        <ul class="space-y-2 text-sm leading-relaxed">
+          {now.map((n) => <li class="border-l-2 border-hairline pl-3">{n}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div data-reveal class="space-y-8">
+      <div>
+        <p class="mono mb-3 text-xs text-ink-muted">Experience</p>
+        <ul class="space-y-4">
+          {experience.map((e) => (
+            <li>
+              <p class="font-semibold">{e.role} <span class="font-normal text-ink-muted">· {e.org}</span></p>
+              <p class="mono text-[11px] text-ink-muted">{e.span}</p>
+              <p class="mt-1 text-sm leading-relaxed">{e.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="mono mb-3 text-xs text-ink-muted">Education</p>
+        <ul class="space-y-3">
+          {education.map((e) => (
+            <li class="text-sm"><span class="font-semibold">{e.degree}</span><br /><span class="text-ink-muted">{e.org} · {e.span} · {e.note}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="contact" data-reveal class="mt-16 rounded-frame border border-hairline bg-surface p-6 md:p-10">
+    <h3 class="display text-[2rem]">Hiring for bioinformatics or data engineering?</h3>
+    <p class="mt-3 text-ink-muted">{site.location}. {site.visa}, so no sponsorship needed until then.</p>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <CopyEmail client:visible email={site.email} />
+      <a href={site.linkedin} class="inline-flex h-10 items-center rounded-button border border-hairline px-4 text-sm">LinkedIn</a>
+      <a href={site.github} class="inline-flex h-10 items-center rounded-button border border-hairline px-4 text-sm">GitHub</a>
+      {site.orcid && <a href={site.orcid} class="inline-flex h-10 items-center rounded-button border border-hairline px-4 text-sm">ORCID</a>}
+    </div>
+  </div>
+</section>

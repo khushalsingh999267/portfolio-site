@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Not found · Khushal Singh">
+  <section class="mx-auto max-w-[60ch] py-32">
+    <p class="mono text-xs text-ink-muted">404</p>
+    <h1 class="display mt-3 text-5xl">That page isn't in the pipeline.</h1>
+    <p class="mt-4"><a class="link text-accent" href={`${base}/`}>Back to the home page</a></p>
+  </section>
+</Base>

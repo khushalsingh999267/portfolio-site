@@ -1,0 +1,56 @@
+---
+import { getGitHubData } from '../lib/github';
+import { site } from '../content/site';
+const data = await getGitHubData();
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const repos = data.repos.slice(0, 6);
+const weeks = data.contributions?.weeks.slice(-26) ?? [];
+const max = Math.max(1, ...weeks.flat().map((d) => d.count));
+const level = (c: number) => (c === 0 ? 0 : Math.ceil((c / max) * 4));
+const shades = ['var(--hairline)', 'color-mix(in srgb, var(--accent) 30%, var(--surface))', 'color-mix(in srgb, var(--accent) 55%, var(--surface))', 'color-mix(in srgb, var(--accent) 80%, var(--surface))', 'var(--accent)'];
+---
+<section id="activity" aria-labelledby="activity-title" class="mt-24 scroll-mt-24 md:mt-32">
+  <div class="mb-10 flex items-baseline justify-between border-b border-hairline pb-4">
+    <h2 id="activity-title" class="section-title">Recent engineering</h2>
+    <span class="mono text-xs text-ink-muted">{data.source === 'live' ? 'fetched' : 'snapshot'} {data.fetchedAt}</span>
+  </div>
+  <div class="grid gap-4 md:grid-cols-3">
+    <div data-reveal class="rounded-card border border-hairline bg-surface p-6 md:col-span-2">
+      <p class="mono mb-4 text-xs text-ink-muted">Last pushed</p>
+      {repos.length === 0 ? (
+        <p class="text-sm text-ink-muted">No repository data at build time. See <a class="link" href={site.github}>GitHub</a>.</p>
+      ) : (
+        <ul class="divide-y divide-hairline">
+          {repos.map((r) => (
+            <li class="flex items-baseline justify-between gap-4 py-2.5">
+              {r.private
+                ? <span class="mono truncate text-[13px]">{r.name} <span class="text-ink-muted">(private)</span></span>
+                : <a href={`${site.github}/${r.name}`} class="mono link truncate text-[13px]">{r.name}</a>}
+              <span class="mono shrink-0 text-[12px] text-ink-muted">{r.language ?? '—'} · {fmt(r.pushedAt)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <div data-reveal class="flex flex-col rounded-card border border-hairline bg-surface p-6">
+      {data.contributions ? (
+        <>
+          <p class="mono mb-4 text-xs text-ink-muted">Contributions, last 26 weeks</p>
+          <div class="flex gap-[3px]" role="img" aria-label={`${data.contributions.total} contributions in the last year`}>
+            {weeks.map((w) => (
+              <div class="flex flex-col gap-[3px]">
+                {w.map((d) => <span class="block h-[9px] w-[9px] rounded-[2px]" style={`background:${shades[level(d.count)]}`} title={`${d.date}: ${d.count}`}></span>)}
+              </div>
+            ))}
+          </div>
+          <p class="mt-4 text-sm"><span class="mono text-2xl text-accent">{data.contributions.total}</span> contributions in the last year</p>
+        </>
+      ) : (
+        <>
+          <p class="mono text-xs text-ink-muted">Working in public</p>
+          <p class="mt-4 text-sm leading-relaxed">Every flagship pipeline runs its tests in GitHub Actions on each push. Commit history is on <a class="link" href={site.github}>GitHub</a>.</p>
+        </>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,19 +1,43 @@
 ---
 import '../styles/fonts.ts';
 import '../styles/global.css';
-interface Props { title: string; description?: string; direction?: string }
-const { title, description = 'Khushal Singh: bioinformatics and data engineer building reproducible genomics pipelines and tested data platforms.', direction = "notebook" } = Astro.props;
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description?: string }
+const { title, description = 'Khushal Singh: bioinformatics and data engineer in Leeds, UK. Reproducible Snakemake and Nextflow pipelines, benchmarked against truth sets, feeding tested dbt and PostgreSQL warehouses.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en-GB" data-direction={direction}>
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F7F6F2" />
   </head>
   <body>
-    <slot />
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-button focus:bg-surface focus:px-4 focus:py-2">Skip to content</a>
+    <Nav />
+    <main id="main" class="mx-auto max-w-[1200px] px-4 md:px-6">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Scroll reveals: transform + opacity only, once, skipped under reduced motion.
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }, { threshold: 0.15 });
+        els.forEach((el) => { el.classList.add('will-reveal'); io.observe(el); });
+      }
+    </script>
   </body>
 </html>

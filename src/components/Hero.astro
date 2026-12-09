@@ -1,0 +1,35 @@
+---
+import { flagships } from '../content/projects';
+import { site } from '../content/site';
+---
+<section aria-labelledby="hero-title" class="mt-6 grid gap-10 rounded-frame border border-hairline bg-surface/70 p-6 md:mt-8 md:min-h-[78vh] md:grid-cols-[3fr_2fr] md:items-center md:gap-12 md:p-14">
+  <div>
+    <p class="mono mb-6 text-xs text-ink-muted">{site.location} · {site.visa} · Open to roles</p>
+    <h1 id="hero-title" class="display text-[clamp(2.6rem,5.4vw,4.4rem)]">
+      Bioinformatics &amp; data engineer. I build reproducible genomics pipelines and the tested data platforms they feed.
+    </h1>
+    <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-ink-muted">
+      Snakemake and Nextflow workflows benchmarked against truth sets, landing in PostgreSQL and dbt with tests at every layer. Looking for bioinformatics, data, analytics or DataOps engineering roles.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#work" class="inline-flex h-10 items-center rounded-button bg-accent px-5 text-sm font-semibold text-on-accent">See the work</a>
+      <a href={site.github} class="inline-flex h-10 items-center rounded-button border border-hairline bg-surface px-5 text-sm">GitHub</a>
+    </div>
+  </div>
+  <aside aria-label="Flagship results" class="rounded-card border border-hairline bg-canvas p-5">
+    <p class="mono mb-3 flex items-center justify-between text-xs text-ink-muted"><span>results.tsv</span><span>4 flagships</span></p>
+    <ul class="divide-y divide-hairline">
+      {flagships.map((p) => (
+        <li>
+          <a href={`#${p.slug}`} class="group block py-3">
+            <span class="flex items-baseline justify-between gap-4">
+              <span class="text-sm group-hover:underline">{p.title}</span>
+              <span class="mono text-base text-accent">{p.metric.value}</span>
+            </span>
+            <span class="mono mt-1 block text-[11px] leading-snug text-ink-muted">{p.metric.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+</section>

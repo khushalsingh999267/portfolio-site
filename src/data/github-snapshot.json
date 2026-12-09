@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-09",
+  "source": "snapshot",
+  "repos": [
+    {
+      "name": "amr-for-beginners",
+      "pushedAt": "2026-12-09T07:05:36Z",
+      "language": "Python",
+      "stars": 0,
+      "private": true
+    },
+    {
+      "name": "chipseq-analysis-pipeline",
+      "pushedAt": "2026-12-03T14:32:39Z",
+      "language": null,
+      "stars": 0
+    },
+    {
+      "name": "clinvar-snakemake-pipeline",
+      "pushedAt": "2026-12-03T14:25:28Z",
+      "language": null,
+      "stars": 0
+    },
+    {
+      "name": "RNA-seq-Analysis-of-Venetoclax-Resistance-in-Mantle-Cell-Lymphoma-HBL-2-Cells",
+      "pushedAt": "2026-11-30T00:49:54Z",
+      "language": null,
+      "stars": 0
+    },
+    {
+      "name": "gut-microbiome-and-colon-ageing",
+      "pushedAt": "2026-03-14T22:14:39Z",
+      "language": null,
+      "stars": 0
+    },
+    {
+      "name": "retail-intelligence-dashboard",
+      "pushedAt": "2026-03-06T02:40:30Z",
+      "language": null,
+      "stars": 0
+    }
+  ],
+  "contributions": null
+}

@@ -1,0 +1,18 @@
+---
+// Static pipeline topology for a project card. Interactive DAGs come in the lab (step 3).
+interface Props { stages: string[]; label: string; footer?: string }
+const { stages, label, footer = 'reproducible · pinned environments · tested in CI' } = Astro.props;
+---
+<figure class="relative flex flex-col md:aspect-[16/11] justify-between overflow-hidden rounded-card border border-hairline bg-surface p-5 md:p-7">
+  <figcaption class="mono flex justify-between text-[11px] text-ink-muted"><span>{label}</span><span>{stages.length} stages</span></figcaption>
+  <ol class="relative my-4 flex flex-col gap-2.5" aria-label={`Pipeline stages for ${label}`}>
+    {stages.map((s, i) => (
+      <li class="flex items-center gap-3">
+        <span class:list={['mono flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11px]', i === stages.length - 1 ? 'border-accent bg-accent text-on-accent' : 'border-hairline bg-canvas']}>{String(i + 1).padStart(2, '0')}</span>
+        <span class="h-px w-6 bg-hairline" aria-hidden="true"></span>
+        <span class="mono text-[13px]">{s}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="mono text-[11px] text-ink-muted">{footer}</p>
+</figure>
