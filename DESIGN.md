@@ -1,6 +1,6 @@
 # DESIGN.md — Design system (canonical, keep under 200 lines)
 
-Status: **DRAFT.** Three candidate directions live in `/lab/directions`. When Khushal picks one, delete the other two blocks below, copy the winner into `src/styles/tokens.css` as the only theme, and change Status to LOCKED.
+Status: **LOCKED** (2026-12-09): Scientific Field Notebook, chosen by Khushal in the direction lab.
 
 All components read CSS variables from `src/styles/tokens.css` (exposed to Tailwind via `@theme`). Never hardcode a hex value in a component.
 
@@ -16,17 +16,9 @@ All components read CSS variables from `src/styles/tokens.css` (exposed to Tailw
 | `--signal` | Data-quality warnings and failed checks ONLY |
 | `--font-display` / `--font-body` / `--font-mono` | Type roles |
 
-## Candidate A — Precision Telemetry Workbench (dark)
-canvas #0B1014 · surface #131B22 · hairline #22303C · ink #EDF2F7 · ink-muted #8B9DAE · accent #14B8A6 · signal #F59E0B
-Display: Bricolage Grotesque 600 · Body: IBM Plex Sans · Mono: JetBrains Mono
-
-## Candidate B — Printed Scientific Field Notebook (light, warm)
+## Direction — Printed Scientific Field Notebook (light, warm)
 canvas #F7F6F2 · surface #FFFFFF · hairline #DDD8CC · ink #14171A · ink-muted #5E6369 · accent #0F766E · signal #B45309
 Display: Instrument Serif 400 · Body: Public Sans · Mono: IBM Plex Mono · dot-grid texture on canvas
-
-## Candidate C — Swiss Clinical Data Index (light, stark)
-canvas #FFFFFF · surface #F3F4F6 · hairline #111827 (1px, full strength) · ink #0A0A0A · ink-muted #52525B · accent #1D4ED8 · signal #C2410C
-Display: Fraunces 600 (tight) · Body: IBM Plex Sans · Mono: JetBrains Mono · asymmetric 12-col grid, monospace index numbers
 
 ## Typography scale
 - Display: clamp(2.5rem, 5vw, 4rem) / 1.05, tracking -0.02em

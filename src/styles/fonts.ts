@@ -1,11 +1,4 @@
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource-variable/jetbrains-mono';
 import '@fontsource/instrument-serif';
 import '@fontsource-variable/public-sans';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/source-serif-4';

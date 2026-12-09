@@ -1,24 +1,5 @@
-/* Design tokens. Source of truth: DESIGN.md. DRAFT: three candidate directions. */
-:root,
-[data-direction="workbench"] {
-  --canvas: #0B1014;
-  --surface: #131B22;
-  --hairline: #22303C;
-  --ink: #EDF2F7;
-  --ink-muted: #8B9DAE;
-  --accent: #14B8A6;
-  --on-accent: #04201D;
-  --signal: #F59E0B;
-  --font-display: "Bricolage Grotesque Variable", Georgia, serif;
-  --font-body: "IBM Plex Sans", "Helvetica Neue", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --display-weight: 600;
-  --texture: radial-gradient(circle at 70% -10%, rgb(20 184 166 / .10), transparent 55%);
-  --texture-size: auto;
-  color-scheme: dark;
-}
-
-[data-direction="notebook"] {
+/* Design tokens. Source of truth: DESIGN.md (LOCKED: Scientific Field Notebook). */
+:root {
   --canvas: #F7F6F2;
   --surface: #FFFFFF;
   --hairline: #DDD8CC;
@@ -33,23 +14,5 @@
   --display-weight: 400;
   --texture: radial-gradient(circle, rgb(20 23 26 / .13) 1px, transparent 1.2px);
   --texture-size: 18px 18px;
-  color-scheme: light;
-}
-
-[data-direction="swiss"] {
-  --canvas: #FFFFFF;
-  --surface: #F3F4F6;
-  --hairline: #111827;
-  --ink: #0A0A0A;
-  --ink-muted: #52525B;
-  --accent: #1D4ED8;
-  --on-accent: #FFFFFF;
-  --signal: #C2410C;
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-body: "IBM Plex Sans", "Helvetica Neue", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --display-weight: 600;
-  --texture: linear-gradient(to right, rgb(17 24 39 / .05) 1px, transparent 1px);
-  --texture-size: calc(100% / 12) 100%;
   color-scheme: light;
 }
