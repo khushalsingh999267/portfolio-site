@@ -21,24 +21,21 @@ export const experience = [
     role: 'Data Engineer',
     org: 'Alfa Masons Pvt. Ltd., India',
     span: '6 months',
-    detail: 'Automated Python, PySpark and Airflow ETL over 10+ GB of batch data a day, cutting manual preparation time by 45%.',
+    detail: 'PySpark · Airflow · 10+ GB/day · −45% manual prep',
   },
   {
     role: 'Data Analyst Intern',
     org: 'Paper Town Capitals Pvt. Ltd., India',
-    span: '1 year 2 months',
-    detail: 'Near-real-time market data pipelines (60% less memory), SQL consolidation across trading platforms, Power BI dashboards.',
+    span: '1 yr 2 mo',
+    detail: 'Market data pipelines · SQL · Power BI · −60% memory',
   },
 ];
 
 export const education = [
-  { degree: 'MSc Precision Medicine: Genomic Data Science', org: 'University of Leeds', span: '2024–2025', note: 'GBP 5,000 scholarship' },
-  { degree: 'MSc Microbial Biotechnology', org: 'Panjab University', span: '2020–2022', note: 'First Class' },
-  { degree: 'BSc (Hons) Botany', org: 'University of Delhi', span: '2017–2020', note: 'First Class Honours' },
+  { degree: 'MSc Precision Medicine: Genomic Data Science', org: 'University of Leeds', span: '2024–25', note: 'Scholarship' },
+  { degree: 'MSc Microbial Biotechnology', org: 'Panjab University', span: '2020–22', note: 'First Class' },
+  { degree: 'BSc (Hons) Botany', org: 'University of Delhi', span: '2017–20', note: 'First Class Honours' },
 ];
 
 // Things genuinely in progress (from the resume). No invented plans.
-export const now = [
-  'Extending the Dhaka resistome pipeline from 111 to 186 longitudinal samples from 62 volunteers, with AMR++ gene calling.',
-  'Building the interactive lab on this site: pipeline DAGs, an in-browser SQL warehouse and a genome viewer.',
-];
+export const now = 'Extending the Dhaka resistome cohort from 111 to 186 samples (62 volunteers).';
